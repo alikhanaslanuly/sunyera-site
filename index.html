@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunyera — Каталог очков</title>
+  <meta name="description" content="Мужские, женские и унисекс LUX очки. Оплата при получении.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <a href="index.html" class="logo">Sunyer<span>a</span></a>
+    <a href="https://wa.me/77778812686" class="btn-wa" target="_blank">
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker">SUNYERA EYEWEAR</div>
+        <h1>Очки, которые сразу собирают образ</h1>
+        <p>Мужские, женские и унисекс LUX модели. Смотрите наличие, выбирайте стиль и оформляйте заказ за минуту.</p>
+        <div class="hero-points">
+          <span>Оплата при получении</span>
+          <span>Быстрый заказ</span>
+          <span>Актуальное наличие</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span>New drop</span>
+        <strong>Sunyera</strong>
+        <small>Premium look · fair price</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <div class="filters">
+      <div class="search-box">
+        <input type="search" id="search" placeholder="🔍 Поиск по названию...">
+      </div>
+
+      <div class="gender-row">
+        <button class="f-btn active" data-g="">Все</button>
+        <button class="f-btn" data-g="men">Мужские</button>
+        <button class="f-btn" data-g="women">Женские</button>
+        <button class="f-btn" data-g="unisex">Унисекс</button>
+      </div>
+
+      <div class="filter-bottom">
+        <select id="price-sel">
+          <option value="">Любая цена</option>
+          <option value="10000-20000">10 000 – 20 000 ₸</option>
+          <option value="20000+">от 20 000 ₸</option>
+        </select>
+        <label class="stock-toggle">
+          <input type="checkbox" id="in-stock">
+          <span>Только в наличии</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">Товары не найдены</div>
+    <div class="loading" id="loading"><div class="spinner"></div></div>
+
+  </div>
+</main>
+
+<footer>
+  <div>Оплата при получении · Кокшетау/Астана</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/catalog.js"></script>
+</body>
+</html>

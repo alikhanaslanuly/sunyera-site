@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Sunyera Admin</title>
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+    <div class="l-icon">👓</div>
+    <h1 class="l-title">Sunyera Admin</h1>
+    <p class="l-sub">Панель управления</p>
+
+    <div class="l-err" id="l-err"></div>
+
+    <div class="l-form">
+      <div class="fg">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="admin@example.com" autocomplete="email">
+      </div>
+      <div class="fg">
+        <label for="pass">Пароль</label>
+        <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button id="login-btn" class="btn btn-black" style="padding:13px;font-size:16px;justify-content:center;">
+        Войти
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script>
+  async function redirectIfAdminSession() {
+    const { data } = await supabaseClient.auth.getSession();
+    if (!data.session) return;
+
+    const { data: isAdmin } = await supabaseClient.rpc('is_admin');
+    if (isAdmin === true) {
+      window.location.href = 'products.html';
+    } else {
+      await supabaseClient.auth.signOut();
+    }
+  }
+
+  redirectIfAdminSession();
+
+  const errEl = document.getElementById('l-err');
+  const btn = document.getElementById('login-btn');
+
+  function showError(message) {
+    errEl.textContent = message;
+    errEl.style.display = 'block';
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('email').value.trim();
+    const pass = document.getElementById('pass').value;
+
+    errEl.style.display = 'none';
+
+    if (!email || !pass) {
+      showError('Введите email и пароль');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Вход...';
+
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+
+    if (error) {
+      btn.disabled = false;
+      btn.textContent = 'Войти';
+      showError('Неверный email или пароль');
+      return;
+    }
+
+    const { data: isAdmin, error: adminError } = await supabaseClient.rpc('is_admin');
+
+    if (adminError || isAdmin !== true) {
+      await supabaseClient.auth.signOut();
+      btn.disabled = false;
+      btn.textContent = 'Войти';
+      showError('Этот аккаунт не имеет доступа к админке');
+      return;
+    }
+
+    window.location.href = 'products.html';
+  }
+
+  btn.addEventListener('click', doLogin);
+  document.getElementById('pass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>
